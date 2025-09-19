@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Data - Librarian</title>
+  <style>
+    /* Basic Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 8px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    .search-bar {
+      margin: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .search-bar input {
+      padding: 0.5rem;
+      font-size: 1rem;
+      width: 300px;
+    }
+
+    .search-bar button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .search-bar button:hover {
+      background-color: #0056b3;
+    }
+
+    .card {
+      padding: 10px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="/librarian" class="active">Home</a>
+    <a href="/alerts">Alerts</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/profile">Profile</a>
+    <a href="/logout">Logout</a>
+    <a href="/librarian/student-data">Student Data</a>
+    <a href="/librarian/teacher-data">Teacher Data</a>
+  </nav>
+
+  <h1>Teacher Data - Librarian</h1>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" id="searchTeacher" placeholder="Search Teacher by Name">
+    <button onclick="searchTeacher()">Search</button>
+  </div>
+
+  <!-- Teacher Records Table -->
+  <div id="teacherRecords">
+    <h2>Teacher Borrowed Books</h2>
+    <table id="teacherTable">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Book Name</th>
+          <th>Date Issued</th>
+          <th>Date of Submission</th>
+        </tr>
+      </thead>
+      <tbody id="teacherData">
+        <!-- Teacher records will be displayed here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Function to search teacher by name
+    function searchTeacher() {
+      const teacherName = document.getElementById('searchTeacher').value.toLowerCase();
+      fetch(`/librarian/search-teacher?name=${teacherName}`)
+        .then(response => response.json())
+        .then(data => {
+          const tableBody = document.getElementById('teacherData');
+          tableBody.innerHTML = ''; // Clear existing data
+          data.forEach((teacher, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${index + 1}</td>
+              <td>${teacher.name}</td>
+              <td>${teacher.email}</td>
+              <td>${teacher.bookTitle}</td>
+              <td>${new Date(teacher.dateIssued).toLocaleDateString()}</td>
+              <td><input type="date" name="submissionDate" id="submissionDate${teacher.id}" required></td>
+            `;
+            tableBody.appendChild(row);
+          });
+        })
+        .catch(error => console.error('Error searching teacher:', error));
+    }
+  </script>
+
+</body>
+</html>

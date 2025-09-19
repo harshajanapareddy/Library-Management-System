@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Login</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #1a2a6c, #52cff1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .main-container {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: #012c47;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      padding: 30px 25px;
+      width: 350px;
+      color: white;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-wrapper {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      padding-left: 10px;
+      outline: none;
+    }
+
+    .input-wrapper input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .input-wrapper img {
+      width: 20px;
+      height: 20px;
+    }
+    .input-wrapper input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 1rem;
+  padding-left: 10px;
+  outline: none;
+  box-shadow: none;
+  caret-color: white;
+}
+
+.input-wrapper input:-webkit-autofill,
+.input-wrapper input:-webkit-autofill:focus,
+.input-wrapper input:-webkit-autofill:hover,
+.input-wrapper input:-webkit-autofill:active {
+  transition: background-color 9999s ease-in-out 0s;
+  -webkit-text-fill-color: white !important;
+}
+
+
+    button {
+      border: none;
+      border-radius: 30px;
+      padding: 12px;
+      background-color: #f39c12;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+
+    button:hover {
+      background-color: #ffb74d;
+      box-shadow: 0 0 15px #f39c12;
+      transform: scale(1.05);
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .signup-link a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: text-decoration 0.3s;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    .user-login-box {
+      background: #012c47;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      color: white;
+    }
+
+    .user-login-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .user-login-inner {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sub-login {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px;
+    }
+
+    .sub-login h3 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .main-container,
+      .user-login-inner {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sub-login {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+
+    <!-- Librarian Login -->
+    <div class="login-box">
+      <h2>Librarian Login</h2>
+      <form action="/login" method="POST">
+        <input type="hidden" name="role" value="librarian">
+        <div class="input-wrapper">
+          <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="user" />
+          <input type="email" name="email" placeholder="Email" required />
+        </div>
+        <div class="input-wrapper">
+          <img src="https://cdn-icons-png.flaticon.com/512/3064/3064155.png" alt="lock" />
+          <input type="password" name="password" placeholder="Password" required />
+        </div>
+        <button type="submit">Login</button>
+      </form>
+      <div class="signup-link">
+        <a href="/signup?role=librarian">Don't have an account? Sign Up</a>
+      </div>
+    </div>
+
+    <!-- Student & Teacher Side-by-Side -->
+    <div class="user-login-box">
+      <h2>User Login</h2>
+      <div class="user-login-inner">
+
+        <!-- Student Login -->
+        <div class="sub-login">
+          <h3>Student Login</h3>
+          <form action="/login" method="POST">
+            <input type="hidden" name="role" value="student">
+            <div class="input-wrapper">
+              <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="user" />
+              <input type="email" name="email" placeholder="Email" required />
+            </div>
+            <div class="input-wrapper">
+              <img src="https://cdn-icons-png.flaticon.com/512/3064/3064155.png" alt="lock" />
+              <input type="password" name="password" placeholder="Password" required />
+            </div>
+            <button type="submit">Login</button>
+          </form>
+          <div class="signup-link">
+            <a href="/signup?role=student">Don't have an account? Sign Up</a>
+          </div>
+        </div>
+
+        <!-- Teacher Login -->
+        <div class="sub-login">
+          <h3>Teacher Login</h3>
+          <form action="/login" method="POST">
+            <input type="hidden" name="role" value="teacher">
+            <div class="input-wrapper">
+              <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="user" />
+              <input type="email" name="email" placeholder="Email" required />
+            </div>
+            <div class="input-wrapper">
+              <img src="https://cdn-icons-png.flaticon.com/512/3064/3064155.png" alt="lock" />
+              <input type="password" name="password" placeholder="Password" required />
+            </div>
+            <button type="submit">Login</button>
+          </form>
+          <div class="signup-link">
+            <a href="/signup?role=teacher">Don't have an account? Sign Up</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

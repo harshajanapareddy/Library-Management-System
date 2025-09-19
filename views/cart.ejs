@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #e3f2fd, #f9f9f9); /* Soft gradient background */
+    }
+  
+    /* /* Navigation Bar */
+  .nav {
+    display: flex;
+    justify-content: flex-end; /* Align items to the right */
+    align-items: center;
+    background: linear-gradient(to right, #333, #444); /* Gradient background for nav bar */
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+  }
+
+  .nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    margin-left: 25px; /* More spacing between items */
+    padding: 10px 15px;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Hover Effect for Nav Items */
+  .nav a::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffcc00; /* Highlight color */
+    transition: width 0.3s ease;
+  }
+  .nav a:hover::before {
+    width: 100%; /* Expand underline from left to right */
+  }
+  .nav a:hover {
+    color: #ffcc00; /* Text color changes on hover */
+    transform: scale(1.1); /* Slight zoom effect */
+  }
+
+  /* Active Link Styling (Optional) */
+  .nav a.active {
+    color: #ffcc00;
+  }
+  
+    /* Page Content */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 15px;
+      background-color: #ffffff;
+      box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1); /* Card-style container shadow */
+      border-radius: 8px; /* Rounded corners for container */
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+  
+    /* Cart Item */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #ddd;
+      border-radius: 5px;
+      transition: box-shadow 0.3s ease;
+    }
+    .cart-item:hover {
+      box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15); /* Subtle shadow effect on hover */
+    }
+    .cart-item div {
+      flex: 1;
+    }
+    .cart-item h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #333;
+    }
+    .cart-item p {
+      margin: 5px 0;
+      color: #666;
+    }
+  
+    /* Buttons */
+    .cart-item button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .cart-item button:hover {
+      background-color: #218838;
+      transform: scale(1.05); /* Slight zoom effect on hover */
+    }
+    .cart-item button.remove {
+      background-color: #dc3545;
+      margin: 10px;
+    }
+    .cart-item button.remove:hover {
+      background-color: #c82333;
+    }
+  </style>
+  
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="nav">
+    <a href="/student">Home</a>
+    <a href="/cart">
+      Cart (<span id="cart-count" class="cart-count">
+        <%= cart ? cart.length : 0 %>
+      </span>)
+    </a>
+    <a href="/orders">Orders</a>
+    <a href="/profile">Profile</a>
+    <a href="/">Logout</a>
+  </nav>
+
+  <!-- Cart Container -->
+  <div class="container">
+    <h2>Your Cart</h2>
+
+    <% if (cart && cart.length > 0) { %>
+      <% cart.forEach((book, index) => { %>
+        <div class="cart-item">
+          <div>
+            <h3><%= book.title %></h3>
+            <p><strong>Author:</strong> <%= book.author || 'N/A' %></p>
+          </div>
+
+          <!-- Remove Button -->
+          <form action="/remove-from-cart" method="POST" style="display: inline;">
+            <input type="hidden" name="index" value="<%= index %>">
+            <button type="submit" class="remove">Remove</button>
+          </form>
+
+          <!-- Order Now Button -->
+          <form action="/order" method="POST">
+            <input type="hidden" name="title" value="<%= book.title %>">
+            <button type="submit">Place Order</button>
+          </form>
+          
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p style="text-align: center;">Your cart is empty!</p>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <style>
+    /* General Styling */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: aliceblue;
+      background-size: cover;
+    }
+
+    /* Navigation Bar */
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(30, 41, 59, 0.9);
+      color: white;
+      padding: 1rem 2rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-profile-image {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+      color: #3b82f6;
+    }
+
+    .nav-right .logout-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .nav-right .logout-btn:hover {
+      background-color: #b02a37;
+    }
+
+    /* Profile Section */
+    .profile-section {
+      padding: 2rem;
+      background-color: rgba(255, 255, 255, 0.8);
+      margin: 2rem auto;
+      border-radius: 8px;
+      max-width: 900px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-heading {
+      text-align: center;
+      color: #334155;
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .profile-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-image-container {
+      flex: 1;
+      text-align: center;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid #334155;
+    }
+
+    .image-actions {
+      margin-top: 1rem;
+    }
+
+    .file-input {
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn.upload-btn {
+      margin-right: 0.5rem;
+    }
+
+    .btn.upload-btn:hover {
+      background-color: #2563eb;
+    }
+
+    .btn.remove-btn {
+      background-color: #ef4444;
+    }
+
+    .btn.remove-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .profile-details {
+      flex: 2;
+    }
+
+    .profile-details form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: bold;
+      color: #475569;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #3b82f6;
+      outline: none;
+      box-shadow: 0 0 3px rgba(59, 130, 246, 0.5);
+    }
+
+    .save-btn {
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .save-btn:hover {
+      background-color: #059669;
+    }
+
+    @media (max-width: 768px) {
+      .profile-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-left">
+        <% if (student.imageUrl) { %>
+          <img src="<%= student.imageUrl %>" alt="Profile Image" class="nav-profile-image">
+        <% } else { %>
+          <img src="/images/default-profile.png" alt="Default Profile Image" class="nav-profile-image">
+        <% } %>
+        <h2>Library System</h2>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/student">Home</a></li>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/cart">Cart</a></li>
+        <li><a href="/settings">Settings</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <form action="/" method="POST">
+          <button type="submit" class="btn logout-btn">Log out</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Section -->
+  <section class="profile-section">
+    <h1 class="section-heading">Update My Profile</h1>
+    <div class="profile-container">
+      <div class="profile-image-container">
+        <% if (student.imageUrl) { %>
+          <img src="<%= student.imageUrl %>" alt="Profile Image" class="profile-img">
+        <% } else { %>
+          <img src="/images/default-profile.png" alt="Default Profile Image" class="profile-img">
+        <% } %>
+        <div class="image-actions">
+          <form action="/profile/upload" method="POST" enctype="multipart/form-data">
+            <input type="file" name="profileImage" accept="image/*" class="file-input">
+            <button type="submit" class="btn upload-btn">Update Photo</button>
+          </form>
+          <form action="/profile/remove" method="POST">
+            <button type="submit" class="btn remove-btn">Remove Photo</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <form action="/profile/update" method="POST">
+          <label for="firstName">First Name:</label>
+          <input type="text" id="firstName" name="firstName" value="<%= student.firstName %>" required>
+
+          <label for="lastName">Last Name:</label>
+          <input type="text" id="lastName" name="lastName" value="<%= student.lastName %>" required>
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" value="<%= student.email %>" readonly>
+
+          <label for="phone">Phone:</label>
+          <input type="tel" id="phone" name="phone" value="<%= student.phone %>" required>
+
+          <label for="address">Address:</label>
+          <textarea id="address" name="address" rows="3" required><%= student.address %></textarea>
+
+          <label for="city">City:</label>
+          <input type="text" id="city" name="city" value="<%= student.city %>" required>
+
+          <label for="state">State:</label>
+          <input type="text" id="state" name="state" value="<%= student.state %>" required>
+
+          <label for="zip">Zip:</label>
+          <input type="text" id="zip" name="zip" value="<%= student.zip %>" required>
+
+          <button type="submit" class="btn save-btn">Save</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

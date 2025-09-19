@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search User</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background-color: #333;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      margin: 0 5px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #575757;
+    }
+    nav a.active {
+      background-color: #575757;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #333;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #575757;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background-color: #333;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div>
+      <a href="/librarian" class="active">Home</a>
+      <a href="/alerts">Alerts</a>
+      <a href="/feedback">Feedback</a>
+      <a href="/data">Data</a>
+    </div>
+    <a href="/logout" onclick="logout()">Logout</a>
+  </nav>
+
+  <div class="container">
+    <h2>Search User</h2>
+    <form action="/search" method="GET">
+      <select name="role" required>
+        <option value="">Select Role</option>
+        <option value="teacher">Teacher</option>
+        <option value="student">Student</option>
+      </select>
+      <input type="email" name="email" placeholder="Enter user email" required>
+      <button type="submit">Search</button>
+    </form>
+
+    <% if (user) { %>
+      <h3>User Information</h3>
+      <p><strong>Name:</strong> <%= user.firstName %> <%= user.lastName %></p>
+      <p><strong>Email:</strong> <%= user.email %></p>
+      <p><strong>Role:</strong> <%= user.role %></p>
+
+      <h3>Book Orders</h3>
+      <% if (user.orders.length > 0) { %>
+        <table>
+          <tr>
+            <th>Title</th>
+            <th>Order Date</th>
+            <th>Submission Date</th>
+            <th>Actions</th>
+          </tr>
+          <% user.orders.forEach(order => { %>
+            <tr>
+              <td><%= order.title %></td>
+              <td><%= new Date(order.date).toLocaleDateString() %></td>
+              <td><%= order.submissionDate ? new Date(order.submissionDate).toLocaleDateString() : '' %></td>
+              <td>
+                <% if (!order.submissionDate) { %>
+                  <form action="/updateOrder" method="POST" style="display: inline;">
+                    <input type="hidden" name="email" value="<%= user.email %>">
+                    <input type="hidden" name="orderId" value="<%= order.id %>">
+                    <input type="date" name="submissionDate" required>
+                    <button type="submit">Submit Date</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </table>
+      <% } else { %>
+        <p>No orders found for this user.</p>
+      <% } %>
+    <% } %>
+  </div>
+</body>
+</html>

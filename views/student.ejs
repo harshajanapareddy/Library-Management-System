@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #89f7fe, #66a6ff); /* Pleasant gradient background */
+    }
+    a {
+      text-decoration: none;
+      color: white;
+    }
+    h3 {
+      margin: 0;
+    }
+    p {
+      margin: 5px 0;
+    }
+  
+    /* Navigation Bar */
+    .nav {
+      display: flex;
+      justify-content: flex-end; /* Align items to the right */
+      align-items: center;
+      background-color: #333333;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      gap: 30px; /* Add space between navigation items */
+    }
+    .nav a {
+      color: white;
+      padding: 5px 10px;
+      font-size: 16px;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+    }
+    .nav a::before {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #ffdd57; /* Highlight color */
+      transition: width 0.4s ease;
+    }
+    .nav a:hover::before {
+      width: 100%; /* Underline expands from left to right */
+    }
+    .nav a:hover {
+      color: #ffdd57; /* Text color changes on hover */
+      transition: color 0.4s ease;
+    }
+  
+    /* Search Bar */
+    .search-bar {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .search-bar input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .search-bar button {
+      padding: 10px 15px;
+      border: none;
+      background-color: #333;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .search-bar button:hover {
+      background-color: #575757;
+    }
+  
+    /* Book Cards */
+    .books-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 20px auto;
+      max-width: 1000px;
+    }
+    .card {
+      border: 1px solid rgba(0, 0, 0, 0.3); /* Subtle border with transparency */
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.2); /* Transparent background */
+      backdrop-filter: blur(10px); /* Blur effect */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); /* Black shadow for depth */
+      width: 250px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7); /* Darker shadow on hover */
+    }
+    .card button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .card button:hover {
+      background-color: #218838;
+    }
+  
+    /* Cart Count */
+    .cart-count {
+      background-color: #ff5733;
+      color: white;
+      border-radius: 50%;
+      padding: 5px 10px;
+    }
+  </style>
+  
+  
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="nav">
+    <a href="/student">Home</a>
+    <a href="/cart">Cart (<span id="cart-count" class="cart-count"><%= cart.length %></span>)</a>
+    <a href="/orders">Orders</a>
+    <a href="/profile">Profile</a>
+    <a href="/">Logout</a>
+  </nav>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <h2>Search for a Book</h2>
+    <form action="/student" method="GET">
+      <input type="text" name="search" placeholder="Enter book title" required>
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <!-- Book Cards -->
+  <div class="books-container">
+    <% if (books.length > 0) { %>
+      <% books.slice(0, 4).forEach(book => { %> <!-- Only display 4 books -->
+        <div class="card" style="<%= searchQuery && book.title.toLowerCase().includes(searchQuery.toLowerCase()) ? 'background-color: #fffae6;' : '' %>">
+          <h3><%= book.title %></h3>
+          <p><strong>Author:</strong> <%= book.author %></p>
+          <form class="add-to-cart">
+            <input type="hidden" name="title" value="<%= book.title %>">
+            <button type="submit">Add to Cart</button>
+          </form>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <h3 style="text-align: center; color: red;">No books found. Try a different search.</h3>
+    <% } %>
+  </div>
+
+  <!-- jQuery for AJAX -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      // Handle Add to Cart
+      $('form.add-to-cart').submit(function (e) {
+        e.preventDefault();
+
+        var form = $(this);
+        var title = form.find('input[name="title"]').val();
+
+        $.ajax({
+          url: '/add-to-cart',
+          type: 'POST',
+          data: { title: title },
+          success: function (response) {
+            // Update cart count in the navbar
+            $('#cart-count').text(response.cartCount);
+
+            // Optional: Disable Add to Cart button
+            form.find('button').prop('disabled', true).text('Added');
+          },
+          error: function (response) {
+            alert(response.responseJSON.message || 'An error occurred.');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
